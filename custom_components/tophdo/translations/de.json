@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mit TOPhDo verbinden",
+        "title": "Mit TOphDO verbinden",
         "description": "Es erscheinen alle Listen, in denen dieser Nutzer Mitglied ist.",
         "data": {
           "url": "Server-Adresse",
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Neu anmelden",
-        "description": "TOPhDo hat die Anmeldung abgelehnt. Bitte gib das aktuelle Passwort ein.",
+        "description": "TOphDO hat die Anmeldung abgelehnt. Bitte gib das aktuelle Passwort ein.",
         "data": {
           "password": "Passwort"
         }
@@ -33,13 +33,13 @@
   },
   "exceptions": {
     "auth_failed": {
-      "message": "TOPhDo hat die Anmeldung abgelehnt."
+      "message": "TOphDO hat die Anmeldung abgelehnt."
     },
     "update_failed": {
-      "message": "TOPhDo konnte nicht abgerufen werden: {error}"
+      "message": "TOphDO konnte nicht abgerufen werden: {error}"
     },
     "write_failed": {
-      "message": "TOPhDo hat die Änderung nicht übernommen: {error}"
+      "message": "TOphDO hat die Änderung nicht übernommen: {error}"
     },
     "not_found": {
       "message": "Den Eintrag gibt es nicht mehr."
@@ -48,7 +48,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "TOPhDo einstellen",
+        "title": "TOphDO einstellen",
         "menu_options": {
           "join": "Liste per Code beitreten",
           "cookidoo": "Cookidoo-Abgleich"
@@ -56,14 +56,14 @@
       },
       "join": {
         "title": "Liste per Code beitreten",
-        "description": "In der TOPhDo-App die Liste öffnen, auf „Teilen“ tippen und einen Code erzeugen. Jeder Code gilt nur einmal.",
+        "description": "In der TOphDO-App die Liste öffnen, auf „Teilen“ tippen und einen Code erzeugen. Jeder Code gilt nur einmal.",
         "data": {
           "code": "Einladungscode"
         }
       },
       "cookidoo": {
         "title": "Cookidoo-Abgleich",
-        "description": "Gleicht die Cookidoo-Einkaufsliste mit der TOPhDo-Einkaufsliste ab. Es darf immer nur ein Abgleich laufen: Vor „An“ den Abgleich in dtoph ausschalten.",
+        "description": "Gleicht die Cookidoo-Einkaufsliste mit der TOphDO-Einkaufsliste ab. Es darf immer nur ein Abgleich laufen: Vor „An“ den Abgleich in dtoph ausschalten.",
         "data": {
           "cookidoo": "Abgleich"
         }
@@ -79,7 +79,7 @@
     },
     "abort": {
       "joined": "Home Assistant ist jetzt Mitglied der Liste „{name}“.",
-      "not_loaded": "TOPhDo ist gerade nicht verbunden. Bitte versuche es erneut, sobald die Verbindung steht."
+      "not_loaded": "TOphDO ist gerade nicht verbunden. Bitte versuche es erneut, sobald die Verbindung steht."
     }
   },
   "selector": {

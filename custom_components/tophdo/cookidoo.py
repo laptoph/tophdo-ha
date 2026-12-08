@@ -1,8 +1,8 @@
-"""Keeps the Cookidoo shopping list and the TOPhDo shopping list in step.
+"""Keeps the Cookidoo shopping list and the TOphDO shopping list in step.
 
 Items are read and ticked through Cookidoo's own to-do entities. Only the recipe names
 come from inside the Cookidoo integration; without them the sync goes on, just without
-sections. Runs after every successful poll of TOPhDo, so it always sees a fresh state.
+sections. Runs after every successful poll of TOphDO, so it always sees a fresh state.
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def storage(hass: HomeAssistant, entry: TophDoConfigEntry) -> Store[dict[str, An
 
 
 class CookidooSync:
-    """Sync for one TOPhDo account."""
+    """Sync for one TOphDO account."""
 
     def __init__(
         self,
@@ -123,7 +123,7 @@ class CookidooSync:
             self._not_ready(str(err))
         except (TophDoAuthError, TophDoConnectionError) as err:
             self._missing.clear()
-            self._error(f"TOPhDo: {err}")
+            self._error(f"TOphDO: {err}")
             changed = True
         finally:
             self._last_errors = self._errors
@@ -249,7 +249,7 @@ class CookidooSync:
             "added": len(plan.create),
             "linked": len(plan.link),
             "ticked in Cookidoo": len(plan.tick),
-            "completed in TOPhDo": len(plan.complete),
+            "completed in TOphDO": len(plan.complete),
             "moved": len(moves),
             "sections archived": len(empty),
         }
@@ -260,7 +260,7 @@ class CookidooSync:
     def _read_tophdo(self) -> tuple[str, list[Task]]:
         """Return the shopping list and its open tasks."""
         if not self.coordinator.last_update_success:
-            raise NotReadyError("TOPhDo is not reachable")
+            raise NotReadyError("TOphDO is not reachable")
         data = self.coordinator.data
         shopping = [i for i, item in data.lists.items() if item["kind"] == "einkauf"]
         if len(shopping) != 1:
@@ -414,14 +414,14 @@ class CookidooSync:
     ) -> None:
         """Write down what would happen, whenever that changes."""
         lines = [
-            f"add to TOPhDo: {i.name}"
+            f"add to TOphDO: {i.name}"
             + (f" ({i.amount})" if i.amount else "")
             + (f" in section {name}" if (name := self._section_for(i.uid)) else "")
             for i in plan.create
         ]
         lines += [f"link with existing task: {i.name}" for i, _ in plan.link]
         lines += [f"tick in Cookidoo: {i.name}" for i in plan.tick]
-        lines += [f"complete in TOPhDo: {t['title']}" for t in plan.complete]
+        lines += [f"complete in TOphDO: {t['title']}" for t in plan.complete]
         lines += [f"move to section {name}: {t['title']}" for t, name in moves]
         lines += [f"archive empty section: {name}" for name in empty]
         if lines != self._last_dry_run:

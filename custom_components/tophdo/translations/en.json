@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to TOPhDo",
+        "title": "Connect to TOphDO",
         "description": "All lists this user is a member of will appear.",
         "data": {
           "url": "Server address",
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Sign in again",
-        "description": "TOPhDo refused the sign-in. Please enter the current password.",
+        "description": "TOphDO refused the sign-in. Please enter the current password.",
         "data": {
           "password": "Password"
         }
@@ -33,13 +33,13 @@
   },
   "exceptions": {
     "auth_failed": {
-      "message": "TOPhDo refused the sign-in."
+      "message": "TOphDO refused the sign-in."
     },
     "update_failed": {
-      "message": "Could not read from TOPhDo: {error}"
+      "message": "Could not read from TOphDO: {error}"
     },
     "write_failed": {
-      "message": "TOPhDo did not accept the change: {error}"
+      "message": "TOphDO did not accept the change: {error}"
     },
     "not_found": {
       "message": "This item no longer exists."
@@ -48,7 +48,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "TOPhDo settings",
+        "title": "TOphDO settings",
         "menu_options": {
           "join": "Join a list with a code",
           "cookidoo": "Cookidoo sync"
@@ -56,14 +56,14 @@
       },
       "join": {
         "title": "Join a list with a code",
-        "description": "Open the list in the TOPhDo app, tap \"Teilen\" (share) and create a code. Each code works only once.",
+        "description": "Open the list in the TOphDO app, tap \"Teilen\" (share) and create a code. Each code works only once.",
         "data": {
           "code": "Invitation code"
         }
       },
       "cookidoo": {
         "title": "Cookidoo sync",
-        "description": "Keeps the Cookidoo shopping list and the TOPhDo shopping list in step. Only one sync may run at a time: turn off the sync in dtoph before choosing \"On\".",
+        "description": "Keeps the Cookidoo shopping list and the TOphDO shopping list in step. Only one sync may run at a time: turn off the sync in dtoph before choosing \"On\".",
         "data": {
           "cookidoo": "Sync"
         }
@@ -79,7 +79,7 @@
     },
     "abort": {
       "joined": "Home Assistant is now a member of the list \"{name}\".",
-      "not_loaded": "TOPhDo is not connected right now. Please try again once the connection is back."
+      "not_loaded": "TOphDO is not connected right now. Please try again once the connection is back."
     }
   },
   "selector": {

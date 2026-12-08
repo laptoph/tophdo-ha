@@ -1,4 +1,4 @@
-"""Run the integration in a real Home Assistant against a real TOPhDo server.
+"""Run the integration in a real Home Assistant against a real TOphDO server.
 
 Creates its own list, works only in that list and deletes it at the end. Cookidoo is
 replaced by a small stand-in, so the real Cookidoo account is never touched.
@@ -154,7 +154,7 @@ async def check_sync(hass: HomeAssistant, entry: Any, admin: Any, list_id: str) 
     await admin.complete_task(own["id"])
     await sync()
     eggs = next(i for i in ingredients.todo_items if i.uid == "live-2")
-    check("completed in TOPhDo ticks Cookidoo", eggs.status == "completed")
+    check("completed in TOphDO ticks Cookidoo", eggs.status == "completed")
     await admin.reopen_task(own["id"])
     ingredients.put("live-1", "Mehl", "500 g", done=True)
     await sync()
@@ -167,7 +167,7 @@ async def check_sync(hass: HomeAssistant, entry: Any, admin: Any, list_id: str) 
     await admin.delete_tasks([(await tasks())["Salz"]["id"]])
     await sync()
     salt = next(i for i in ingredients.todo_items if i.uid == "live-3")
-    check("deleted in TOPhDo ticks Cookidoo", salt.status == "completed")
+    check("deleted in TOphDO ticks Cookidoo", salt.status == "completed")
     await sync()
     check("deleted entry does not come back", "Salz" not in await tasks())
 

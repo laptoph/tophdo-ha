@@ -1,4 +1,4 @@
-"""Polls all TOPhDo lists in one go."""
+"""Polls all TOphDO lists in one go."""
 
 from __future__ import annotations
 

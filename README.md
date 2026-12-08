@@ -1,7 +1,7 @@
-# TOPhDo für Home Assistant
+# TOphDO für Home Assistant
 
-Zeigt Listen aus der Aufgaben-App TOPhDo als To-do-Listen in Home Assistant. Privates Projekt in Entwicklung: Ohne
-Zugang zu einem TOPhDo-Server lässt sich die Integration nicht nutzen.
+Zeigt Listen aus der Aufgaben-App TOphDO als To-do-Listen in Home Assistant. Privates Projekt in Entwicklung: Ohne
+Zugang zu einem TOphDO-Server lässt sich die Integration nicht nutzen.
 
 ## Was geht
 
@@ -11,7 +11,7 @@ Zugang zu einem TOPhDo-Server lässt sich die Integration nicht nutzen.
 - Wiederkehrende Aufgaben springen beim Abhaken auf den nächsten Termin.
 - Abruf alle 60 Sekunden, nach einer Änderung aus Home Assistant sofort.
 
-Abschnitte, Priorität, Labels, Fristen und Unteraufgaben bleiben in TOPhDo erhalten, sind in Home Assistant aber nicht
+Abschnitte, Priorität, Labels, Fristen und Unteraufgaben bleiben in TOphDO erhalten, sind in Home Assistant aber nicht
 zu sehen. Erledigtes verschwindet nach 7 Tagen. Umsortieren geht nur in der App.
 
 ![Einkaufsliste in Home Assistant](https://raw.githubusercontent.com/laptoph/tophdo-ha/main/images/liste.png)
@@ -22,27 +22,27 @@ Am einfachsten über den Marketplace von Home Assistant, dann kommen auch Update
 
 1. *Marketplace* öffnen und *Über Link hinzufügen* wählen.
 2. GitHub-Link `https://github.com/laptoph/tophdo-ha` eintragen, Typ *Integration*.
-3. *TOPhDo* öffnen, *Installieren* wählen und Home Assistant neu starten.
+3. *TOphDO* öffnen, *Installieren* wählen und Home Assistant neu starten.
 
 Ohne Marketplace: den Ordner `custom_components/tophdo` nach `/config/custom_components/` kopieren und neu starten.
 Mindestens Home Assistant 2026.10.
 
 ## Einrichten
 
-1. *Einstellungen → Geräte & Dienste → Integration hinzufügen → TOPhDo*.
+1. *Einstellungen → Geräte & Dienste → Integration hinzufügen → TOphDO*.
 2. Server-Adresse, öffentlichen Schlüssel, E-Mail und Passwort des technischen Nutzers eingeben.
 
 Home Assistant speichert die Zugangsdaten unverschlüsselt. Deshalb einen eigenen Nutzer verwenden, der nur in den
 nötigen Listen Mitglied ist.
 
-![TOPhDo unter Geräte & Dienste](https://raw.githubusercontent.com/laptoph/tophdo-ha/main/images/integration.png)
+![TOphDO unter Geräte & Dienste](https://raw.githubusercontent.com/laptoph/tophdo-ha/main/images/integration.png)
 
 ## Liste hinzufügen
 
 Home Assistant sieht nur Listen, in denen der technische Nutzer Mitglied ist. So kommt eine Liste dazu:
 
-1. In der TOPhDo-App die Liste öffnen, *Teilen* wählen und einen Code erzeugen.
-2. In Home Assistant unter *Einstellungen → Geräte & Dienste → TOPhDo* auf das Zahnrad (*Konfigurieren*) klicken.
+1. In der TOphDO-App die Liste öffnen, *Teilen* wählen und einen Code erzeugen.
+2. In Home Assistant unter *Einstellungen → Geräte & Dienste → TOphDO* auf das Zahnrad (*Konfigurieren*) klicken.
 3. *Liste per Code beitreten* wählen und den Code eingeben. Die Liste erscheint sofort.
 
 Ein Code gilt 7 Tage und nur einmal. Eine Liste hat höchstens 5 Mitglieder, Home Assistant zählt mit.
@@ -51,8 +51,8 @@ Ein Code gilt 7 Tage und nur einmal. Eine Liste hat höchstens 5 Mitglieder, Hom
 
 ## Cookidoo-Abgleich
 
-Hält die Einkaufsliste aus der Cookidoo-Integration von Home Assistant und die Einkaufsliste in TOPhDo gleich. Einstellen
-unter *TOPhDo → Konfigurieren → Cookidoo-Abgleich*:
+Hält die Einkaufsliste aus der Cookidoo-Integration von Home Assistant und die Einkaufsliste in TOphDO gleich. Einstellen
+unter *TOphDO → Konfigurieren → Cookidoo-Abgleich*:
 
 - **Aus** (Standard)
 - **Nur prüfen:** schreibt ins Protokoll, was geschehen würde, und ändert nichts.

@@ -1,4 +1,4 @@
-"""TOPhDo lists in Home Assistant."""
+"""TOphDO lists in Home Assistant."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ PLATFORMS = [Platform.TODO]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: TophDoConfigEntry) -> bool:
-    """Set up TOPhDo from a config entry."""
+    """Set up TOphDO from a config entry."""
     client = TophDoClient(
         async_get_clientsession(hass),
         entry.data[CONF_URL],

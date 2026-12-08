@@ -48,9 +48,9 @@ class Plan:
 
     create: list[Item] = field(default_factory=list)
     link: list[tuple[Item, Task]] = field(default_factory=list)
-    # Completed or deleted in TOPhDo, still open in Cookidoo.
+    # Completed or deleted in TOphDO, still open in Cookidoo.
     tick: list[Item] = field(default_factory=list)
-    # Completed or removed in Cookidoo, still open in TOPhDo.
+    # Completed or removed in Cookidoo, still open in TOphDO.
     complete: list[Task] = field(default_factory=list)
 
 
@@ -95,7 +95,7 @@ def plan_items(
 
     other_refs: uid -> "is closed" for tasks that are not in open_tasks.
     paired: uids that were open on both sides after the last run. Only these may be
-        completed in TOPhDo, so a task reopened in the app stays open. None: no run yet.
+        completed in TOphDO, so a task reopened in the app stays open. None: no run yet.
     gone: uids that have been missing in Cookidoo long enough to be believed.
     """
     plan = Plan()

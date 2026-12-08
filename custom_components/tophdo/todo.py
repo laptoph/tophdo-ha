@@ -1,4 +1,4 @@
-"""One to-do entity per TOPhDo list."""
+"""One to-do entity per TOphDO list."""
 
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def to_item(task: dict[str, Any]) -> TodoItem:
 
 
 def due_fields(due: date | datetime | None) -> dict[str, str | None]:
-    """Translate a due date for TOPhDo."""
+    """Translate a due date for TOphDO."""
     if isinstance(due, datetime):
         local = (
             due.astimezone(TIME_ZONE) if due.tzinfo else due.replace(tzinfo=TIME_ZONE)
@@ -92,7 +92,7 @@ def changed_fields(old: TodoItem, new: TodoItem) -> dict[str, Any]:
 
 
 class TophDoListEntity(CoordinatorEntity[TophDoCoordinator], TodoListEntity):
-    """A TOPhDo list."""
+    """A TOphDO list."""
 
     _attr_has_entity_name = True
     _attr_supported_features = (
@@ -112,7 +112,7 @@ class TophDoListEntity(CoordinatorEntity[TophDoCoordinator], TodoListEntity):
         self._attr_unique_id = f"{account}_{list_id}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(account))},
-            name="TOPhDo",
+            name="TOphDO",
             entry_type=DeviceEntryType.SERVICE,
         )
         self._read()

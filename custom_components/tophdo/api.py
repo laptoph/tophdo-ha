@@ -1,4 +1,4 @@
-"""Small async client for the TOPhDo backend (Supabase Auth and PostgREST)."""
+"""Small async client for the TOphDO backend (Supabase Auth and PostgREST)."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def timestamp(value: datetime) -> str:
 
 
 class TophDoClient:
-    """Talk to TOPhDo as one technical user. Tokens only live in memory."""
+    """Talk to TOphDO as one technical user. Tokens only live in memory."""
 
     def __init__(
         self,

@@ -123,7 +123,7 @@ def shop(client: FakeClient) -> FakeClient:
 
 
 async def start(hass: HomeAssistant, entry: MockConfigEntry, mode: str = "on") -> None:
-    """Set up TOPhDo with the sync."""
+    """Set up TOphDO with the sync."""
     entry.add_to_hass(hass)
     hass.config_entries.async_update_entry(entry, options={"cookidoo": mode})
     assert await hass.config_entries.async_setup(entry.entry_id)
@@ -327,7 +327,7 @@ async def test_check_only(
     await poll(hass, freezer, 3)
     assert shop.calls == []
     assert {i.status for i in cookidoo.ingredients.todo_items} == {OPEN}
-    line = "would add to TOPhDo: Zwiebeln (500 g) in section Zwiebelkuchen"
+    line = "would add to TOphDO: Zwiebeln (500 g) in section Zwiebelkuchen"
     assert caplog.text.count(line) == 1
     assert caplog.text.count("would link with existing task: Milch") == 1
 

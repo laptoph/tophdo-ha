@@ -1,4 +1,4 @@
-"""A tiny in-memory TOPhDo server for the tests."""
+"""A tiny in-memory TOphDO server for the tests."""
 
 from __future__ import annotations
 
@@ -172,4 +172,4 @@ def client() -> Any:
 @pytest.fixture
 def entry() -> MockConfigEntry:
     """Return a configured account."""
-    return MockConfigEntry(domain=DOMAIN, title="TOPhDo", unique_id="user-1", data=DATA)
+    return MockConfigEntry(domain=DOMAIN, title="TOphDO", unique_id="user-1", data=DATA)

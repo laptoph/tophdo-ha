@@ -1,4 +1,4 @@
-"""Setup dialog for TOPhDo."""
+"""Setup dialog for TOphDO."""
 
 from __future__ import annotations
 
@@ -130,7 +130,7 @@ class TophDoConfigFlow(ConfigFlow, domain=DOMAIN):
                 if not errors:
                     await self.async_set_unique_id(user_id)
                     self._abort_if_unique_id_configured()
-                    return self.async_create_entry(title="TOPhDo", data=data)
+                    return self.async_create_entry(title="TOphDO", data=data)
             else:
                 errors = {CONF_URL: "invalid_url"}
         return self.async_show_form(
