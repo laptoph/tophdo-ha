@@ -1,7 +1,38 @@
 # TOphDO für Home Assistant
 
-Zeigt Listen aus der Aufgaben-App TOphDO als To-do-Listen in Home Assistant. Privates Projekt in Entwicklung: Ohne
+Zeigt Listen aus der Aufgaben-App TOphDO als To-do-Listen in Home Assistant. Auf Wunsch kommen die Zutaten deiner
+Cookidoo-Rezepte von selbst auf die Einkaufsliste in TOphDO. Privates Projekt in Entwicklung: Ohne
 Zugang zu einem TOphDO-Server lässt sich die Integration nicht nutzen.
+
+## Wie alles zusammenhängt
+
+TOphDO und Cookidoo kennen sich nicht. Home Assistant steht dazwischen und braucht dafür **zwei Integrationen**:
+
+```text
+Cookidoo  <-->  Home Assistant  <-->  TOphDO
+           |                     |
+           Integration           Integration
+           „Cookidoo“            „TOphDO“ (diese hier)
+```
+
+| Integration | Woher | Aufgabe |
+|---|---|---|
+| [Cookidoo](https://www.home-assistant.io/integrations/cookidoo/) | in Home Assistant enthalten | meldet sich mit deinem Cookidoo-Konto an und holt die Einkaufsliste |
+| TOphDO | dieses Projekt | verbindet Home Assistant mit deinen Listen in TOphDO und gleicht die Einkaufsliste mit Cookidoo ab |
+
+Wer nur seine TOphDO-Listen in Home Assistant sehen will, braucht Cookidoo nicht.
+
+Mit beiden Integrationen und eingeschaltetem [Abgleich](#cookidoo-abgleich) läuft es so:
+
+| Du machst … | Dann … |
+|---|---|
+| in Cookidoo ein Rezept auf die Einkaufsliste | stehen die Zutaten in TOphDO, mit Menge und Rezept |
+| in TOphDO eine Zutat aus Cookidoo abhaken | ist sie auch in Cookidoo abgehakt |
+| in Cookidoo eine Zutat abhaken | ist sie auch in TOphDO abgehakt |
+| in TOphDO selbst einen Artikel eintragen | bleibt er nur in TOphDO |
+
+Änderungen brauchen meist ein paar Minuten. Ist Home Assistant aus, funktioniert TOphDO normal weiter; nur der Abgleich
+pausiert und holt danach auf.
 
 ## Was geht
 
@@ -53,12 +84,15 @@ Ein Code gilt 7 Tage und nur einmal. Eine Liste hat höchstens 5 Mitglieder, Hom
 
 ## Cookidoo-Abgleich
 
-Hält die Einkaufsliste aus der Cookidoo-Integration von Home Assistant und die Einkaufsliste in TOphDO gleich. Einstellen
-unter *TOphDO → Konfigurieren → Cookidoo-Abgleich*:
+Hält die Einkaufsliste aus der Cookidoo-Integration von Home Assistant und die Einkaufsliste in TOphDO gleich. So
+richtest du ihn ein:
 
-- **Aus** (Standard)
-- **Nur prüfen:** schreibt ins Protokoll, was geschehen würde, und ändert nichts.
-- **An**
+1. *Einstellungen → Geräte & Dienste → Integration hinzufügen → Cookidoo* wählen und mit dem Cookidoo-Konto anmelden.
+2. Die Einkaufsliste aus TOphDO [per Code hinzufügen](#liste-hinzufügen).
+3. Unter *TOphDO → Konfigurieren → Cookidoo-Abgleich* eine Einstellung wählen:
+   - **Aus** (Standard)
+   - **Nur prüfen:** schreibt ins Protokoll, was geschehen würde, und ändert nichts.
+   - **An**
 
 So arbeitet er, einmal pro Minute:
 
