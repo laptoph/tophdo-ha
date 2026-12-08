@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to TOPhDo",
+        "description": "All lists this user is a member of will appear.",
+        "data": {
+          "url": "Server address",
+          "key": "Public key (anon key)",
+          "email": "Email of the technical user",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "TOPhDo refused the sign-in. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "The address must start with https://.",
+      "invalid_auth": "Sign-in refused. Check key, email and password.",
+      "cannot_connect": "The server cannot be reached.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This user is already set up.",
+      "reauth_successful": "Signed in again.",
+      "unique_id_mismatch": "This is a different user than before."
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "TOPhDo refused the sign-in."
+    },
+    "update_failed": {
+      "message": "Could not read from TOPhDo: {error}"
+    },
+    "write_failed": {
+      "message": "TOPhDo did not accept the change: {error}"
+    },
+    "not_found": {
+      "message": "This item no longer exists."
+    }
+  }
+}

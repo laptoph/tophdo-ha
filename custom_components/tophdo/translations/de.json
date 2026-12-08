@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit TOPhDo verbinden",
+        "description": "Es erscheinen alle Listen, in denen dieser Nutzer Mitglied ist.",
+        "data": {
+          "url": "Server-Adresse",
+          "key": "Öffentlicher Schlüssel (anon key)",
+          "email": "E-Mail des technischen Nutzers",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neu anmelden",
+        "description": "TOPhDo hat die Anmeldung abgelehnt. Bitte gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Die Adresse muss mit https:// beginnen.",
+      "invalid_auth": "Anmeldung abgelehnt. Prüfe Schlüssel, E-Mail und Passwort.",
+      "cannot_connect": "Der Server ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler, Einzelheiten stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Nutzer ist schon eingerichtet.",
+      "reauth_successful": "Wieder angemeldet.",
+      "unique_id_mismatch": "Das ist ein anderer Nutzer als bisher."
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "TOPhDo hat die Anmeldung abgelehnt."
+    },
+    "update_failed": {
+      "message": "TOPhDo konnte nicht abgerufen werden: {error}"
+    },
+    "write_failed": {
+      "message": "TOPhDo hat die Änderung nicht übernommen: {error}"
+    },
+    "not_found": {
+      "message": "Den Eintrag gibt es nicht mehr."
+    }
+  }
+}
