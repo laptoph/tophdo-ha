@@ -151,6 +151,12 @@ class FakeClient:
         self._call("archive", section_id)
         self.sections = [s for s in self.sections if s["id"] != section_id]
 
+    async def join_list(self, code: str) -> str:
+        """Join the garden list."""
+        self._call("join", code)
+        self.lists.append({"id": "L3", "name": "Garten", "kind": "normal", "sort": 3})
+        return "Garten"
+
 
 @pytest.fixture
 def client() -> Any:

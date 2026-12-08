@@ -202,6 +202,11 @@ class TophDoClient:
             json={"archived_at": timestamp(datetime.now(UTC))},
         )
 
+    async def join_list(self, code: str) -> str:
+        """Redeem an invitation code and return the name of the list."""
+        rows = await self._request("POST", "rpc/join_list", json={"p_code": code})
+        return rows[0]["name"]
+
     async def _all(self, table: str, params: dict[str, str]) -> list[dict[str, Any]]:
         """Read every page of a table."""
         rows: list[dict[str, Any]] = []

@@ -5,7 +5,11 @@ from __future__ import annotations
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.tophdo.api import TophDoAuthError, TophDoConnectionError
+from custom_components.tophdo.api import (
+    TophDoAuthError,
+    TophDoConnectionError,
+    TophDoError,
+)
 from custom_components.tophdo.config_flow import clean_url
 from custom_components.tophdo.const import DOMAIN
 from homeassistant.core import HomeAssistant
@@ -75,3 +79,50 @@ async def test_reauth(
     same = user == "user-1"
     assert result["reason"] == ("reauth_successful" if same else "unique_id_mismatch")
     assert entry.data["password"] == ("new" if same else "secret")
+
+
+async def test_join_list(
+    hass: HomeAssistant, client: FakeClient, entry: MockConfigEntry
+) -> None:
+    """A code adds a list at once and leaves the sync setting alone."""
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, options={"cookidoo": "check"})
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    assert flow["menu_options"] == ["join", "cookidoo"]
+
+    async def send(data: dict[str, str]) -> dict:
+        return await hass.config_entries.options.async_configure(flow["flow_id"], data)
+
+    await send({"next_step_id": "join"})
+    for error, expected in (
+        (TophDoError("no", "TD002"), {"code": "invalid_code"}),
+        (TophDoError("no", "TD003"), {"code": "already_member"}),
+        (TophDoError("no", "TD004"), {"code": "list_full"}),
+        (TophDoError("no", "XX000"), {"base": "unknown"}),
+        (TophDoAuthError("no"), {"base": "invalid_auth"}),
+        (TophDoConnectionError("down"), {"base": "cannot_connect"}),
+    ):
+        client.fail = error
+        assert (await send({"code": "ABCD2345"}))["errors"] == expected
+    client.fail = None
+    result = await send({"code": " abcd 2345 "})
+    await hass.async_block_till_done()
+    assert client.calls[-1] == ("join", "ABCD2345")
+    assert (result["type"], result["reason"]) == ("abort", "joined")
+    assert result["description_placeholders"] == {"name": "Garten"}
+    assert hass.states.get("todo.tophdo_garten")
+    assert entry.options == {"cookidoo": "check"}
+
+
+async def test_join_needs_connection(
+    hass: HomeAssistant, client: FakeClient, entry: MockConfigEntry
+) -> None:
+    """Without a running entry the dialog says so."""
+    entry.add_to_hass(hass)
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        flow["flow_id"], {"next_step_id": "join"}
+    )
+    assert result["reason"] == "not_loaded"

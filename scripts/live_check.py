@@ -111,6 +111,9 @@ async def check_sync(hass: HomeAssistant, entry: Any, admin: Any, list_id: str) 
     async def mode(value: str) -> None:
         options = await hass.config_entries.options.async_init(entry.entry_id)
         await hass.config_entries.options.async_configure(
+            options["flow_id"], {"next_step_id": "cookidoo"}
+        )
+        await hass.config_entries.options.async_configure(
             options["flow_id"], {"cookidoo": value}
         )
         await hass.async_block_till_done()
@@ -260,6 +263,24 @@ async def run(config_dir: str) -> None:
         )
         await act("remove_item", item=["Hafermilch", "Anruf"])
         check("delete", await items() == {})
+
+        async def join(code: str) -> Any:
+            options = await hass.config_entries.options.async_init(entry.entry_id)
+            await hass.config_entries.options.async_configure(
+                options["flow_id"], {"next_step_id": "join"}
+            )
+            answer = await hass.config_entries.options.async_configure(
+                options["flow_id"], {"code": code}
+            )
+            hass.config_entries.options.async_abort(options["flow_id"])
+            return answer["errors"]
+
+        invite = await admin._request(
+            "POST", "rpc/create_list_invite", json={"p_list_id": list_id}
+        )
+        code = (invite[0] if isinstance(invite, list) else invite)["code"]
+        check("own list", await join(code) == {"code": "already_member"})
+        check("wrong code", await join("00000000") == {"code": "invalid_code"})
 
         await check_sync(hass, entry, admin, list_id)
         check("unload", await hass.config_entries.async_unload(entry.entry_id))

@@ -406,6 +406,9 @@ async def test_options_and_memory(
     async def choose(mode: str) -> None:
         flow = await hass.config_entries.options.async_init(entry.entry_id)
         await hass.config_entries.options.async_configure(
+            flow["flow_id"], {"next_step_id": "cookidoo"}
+        )
+        await hass.config_entries.options.async_configure(
             flow["flow_id"], {"cookidoo": mode}
         )
         await hass.async_block_till_done()

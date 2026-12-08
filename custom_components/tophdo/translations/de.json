@@ -48,12 +48,38 @@
   "options": {
     "step": {
       "init": {
+        "title": "TOPhDo einstellen",
+        "menu_options": {
+          "join": "Liste per Code beitreten",
+          "cookidoo": "Cookidoo-Abgleich"
+        }
+      },
+      "join": {
+        "title": "Liste per Code beitreten",
+        "description": "In der TOPhDo-App die Liste öffnen, auf „Teilen“ tippen und einen Code erzeugen. Jeder Code gilt nur einmal.",
+        "data": {
+          "code": "Einladungscode"
+        }
+      },
+      "cookidoo": {
         "title": "Cookidoo-Abgleich",
         "description": "Gleicht die Cookidoo-Einkaufsliste mit der TOPhDo-Einkaufsliste ab. Es darf immer nur ein Abgleich laufen: Vor „An“ den Abgleich in dtoph ausschalten.",
         "data": {
           "cookidoo": "Abgleich"
         }
       }
+    },
+    "error": {
+      "invalid_code": "Der Code ist ungültig, abgelaufen oder schon benutzt. Erzeuge in der App einen neuen.",
+      "already_member": "Home Assistant ist in dieser Liste schon Mitglied.",
+      "list_full": "Die Liste hat schon die höchste Zahl an Mitgliedern.",
+      "invalid_auth": "Anmeldung abgelehnt. Prüfe Schlüssel, E-Mail und Passwort.",
+      "cannot_connect": "Der Server ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler, Einzelheiten stehen im Protokoll."
+    },
+    "abort": {
+      "joined": "Home Assistant ist jetzt Mitglied der Liste „{name}“.",
+      "not_loaded": "TOPhDo ist gerade nicht verbunden. Bitte versuche es erneut, sobald die Verbindung steht."
     }
   },
   "selector": {

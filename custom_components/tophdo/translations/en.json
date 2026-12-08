@@ -48,12 +48,38 @@
   "options": {
     "step": {
       "init": {
+        "title": "TOPhDo settings",
+        "menu_options": {
+          "join": "Join a list with a code",
+          "cookidoo": "Cookidoo sync"
+        }
+      },
+      "join": {
+        "title": "Join a list with a code",
+        "description": "Open the list in the TOPhDo app, tap \"Teilen\" (share) and create a code. Each code works only once.",
+        "data": {
+          "code": "Invitation code"
+        }
+      },
+      "cookidoo": {
         "title": "Cookidoo sync",
         "description": "Keeps the Cookidoo shopping list and the TOPhDo shopping list in step. Only one sync may run at a time: turn off the sync in dtoph before choosing \"On\".",
         "data": {
           "cookidoo": "Sync"
         }
       }
+    },
+    "error": {
+      "invalid_code": "The code is invalid, expired or already used. Create a new one in the app.",
+      "already_member": "Home Assistant is already a member of this list.",
+      "list_full": "The list already has the maximum number of members.",
+      "invalid_auth": "Sign-in refused. Check key, email and password.",
+      "cannot_connect": "The server cannot be reached.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "joined": "Home Assistant is now a member of the list \"{name}\".",
+      "not_loaded": "TOPhDo is not connected right now. Please try again once the connection is back."
     }
   },
   "selector": {

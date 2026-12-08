@@ -11,11 +11,12 @@ from yarl import URL
 
 from homeassistant.config_entries import (
     ConfigEntry,
+    ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
     OptionsFlowWithReload,
 )
-from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, CONF_URL
+from homeassistant.const import CONF_CODE, CONF_EMAIL, CONF_PASSWORD, CONF_URL
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
@@ -27,7 +28,12 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .api import TophDoAuthError, TophDoClient, TophDoError
+from .api import (
+    TophDoAuthError,
+    TophDoClient,
+    TophDoConnectionError,
+    TophDoError,
+)
 from .const import CONF_COOKIDOO, CONF_KEY, DOMAIN, MODE_CHECK, MODE_OFF, MODE_ON
 
 _LOGGER = logging.getLogger(__name__)
@@ -58,6 +64,14 @@ OPTIONS_SCHEMA = vol.Schema(
         )
     }
 )
+
+JOIN_SCHEMA = vol.Schema({vol.Required(CONF_CODE): TextSelector()})
+# Server error code -> text in the dialog.
+JOIN_ERRORS = {
+    "TD002": "invalid_code",
+    "TD003": "already_member",
+    "TD004": "list_full",
+}
 
 
 def clean_url(value: str) -> str | None:
@@ -154,17 +168,56 @@ class TophDoConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class TophDoOptionsFlow(OptionsFlowWithReload):
-    """Choose what the Cookidoo sync may do."""
+    """Set the Cookidoo sync or join another list."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Show the only page."""
+        """Show the menu."""
+        return self.async_show_menu(step_id="init", menu_options=["join", "cookidoo"])
+
+    async def async_step_cookidoo(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Choose what the Cookidoo sync may do."""
         if user_input is not None:
             return self.async_create_entry(data=user_input)
         return self.async_show_form(
-            step_id="init",
+            step_id="cookidoo",
             data_schema=self.add_suggested_values_to_schema(
                 OPTIONS_SCHEMA, self.config_entry.options
             ),
+        )
+
+    async def async_step_join(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Redeem an invitation code from the app."""
+        if self.config_entry.state is not ConfigEntryState.LOADED:
+            return self.async_abort(reason="not_loaded")
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            coordinator = self.config_entry.runtime_data
+            code = "".join(user_input[CONF_CODE].split()).upper()
+            try:
+                name = await coordinator.client.join_list(code)
+            except TophDoAuthError:
+                errors["base"] = "invalid_auth"
+            except TophDoConnectionError:
+                errors["base"] = "cannot_connect"
+            except TophDoError as err:
+                if err.code in JOIN_ERRORS:
+                    errors[CONF_CODE] = JOIN_ERRORS[err.code]
+                else:
+                    _LOGGER.error("Joining a list failed: %s", err)
+                    errors["base"] = "unknown"
+            else:
+                await coordinator.async_refresh()
+                return self.async_abort(
+                    reason="joined", description_placeholders={"name": name}
+                )
+        return self.async_show_form(
+            step_id="join",
+            data_schema=self.add_suggested_values_to_schema(JOIN_SCHEMA, user_input),
+            errors=errors,
         )
