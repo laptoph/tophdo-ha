@@ -45,6 +45,8 @@ Home Assistant sieht nur Listen, in denen der technische Nutzer Mitglied ist. So
 2. In Home Assistant unter *Einstellungen → Geräte & Dienste → TOphDO* auf das Zahnrad (*Konfigurieren*) klicken.
 3. *Liste per Code beitreten* wählen und den Code eingeben. Die Liste erscheint sofort.
 
+Welche Listen schon verbunden sind, steht oben im selben Dialog. Dafür ist kein neuer Code nötig.
+
 Ein Code gilt 7 Tage und nur einmal. Eine Liste hat höchstens 5 Mitglieder, Home Assistant zählt mit.
 
 ![Code eingeben](https://raw.githubusercontent.com/laptoph/tophdo-ha/main/images/code.png)

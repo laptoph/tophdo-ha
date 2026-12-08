@@ -49,6 +49,7 @@
     "step": {
       "init": {
         "title": "TOphDO einstellen",
+        "description": "Verbundene Listen: **{lists}**",
         "menu_options": {
           "join": "Liste per Code beitreten",
           "cookidoo": "Cookidoo-Abgleich"
@@ -56,7 +57,7 @@
       },
       "join": {
         "title": "Liste per Code beitreten",
-        "description": "In der TOphDO-App die Liste öffnen, auf „Teilen“ tippen und einen Code erzeugen. Jeder Code gilt nur einmal.",
+        "description": "Schon verbunden: **{lists}**\n\nEinen Code brauchst du nur für eine weitere Liste: In der TOphDO-App die Liste öffnen, auf „Teilen“ tippen und einen Code erzeugen. Jeder Code gilt nur einmal.",
         "data": {
           "code": "Einladungscode"
         }

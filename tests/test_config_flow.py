@@ -91,11 +91,13 @@ async def test_join_list(
     await hass.async_block_till_done()
     flow = await hass.config_entries.options.async_init(entry.entry_id)
     assert flow["menu_options"] == ["join", "cookidoo"]
+    assert flow["description_placeholders"] == {"lists": "Einkauf, Haus"}
 
     async def send(data: dict[str, str]) -> dict:
         return await hass.config_entries.options.async_configure(flow["flow_id"], data)
 
-    await send({"next_step_id": "join"})
+    form = await send({"next_step_id": "join"})
+    assert form["description_placeholders"] == {"lists": "Einkauf, Haus"}
     for error, expected in (
         (TophDoError("no", "TD002"), {"code": "invalid_code"}),
         (TophDoError("no", "TD003"), {"code": "already_member"}),
@@ -122,6 +124,7 @@ async def test_join_needs_connection(
     """Without a running entry the dialog says so."""
     entry.add_to_hass(hass)
     flow = await hass.config_entries.options.async_init(entry.entry_id)
+    assert flow["description_placeholders"] == {"lists": "-"}
     result = await hass.config_entries.options.async_configure(
         flow["flow_id"], {"next_step_id": "join"}
     )

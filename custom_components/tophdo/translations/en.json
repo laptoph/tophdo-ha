@@ -49,6 +49,7 @@
     "step": {
       "init": {
         "title": "TOphDO settings",
+        "description": "Connected lists: **{lists}**",
         "menu_options": {
           "join": "Join a list with a code",
           "cookidoo": "Cookidoo sync"
@@ -56,7 +57,7 @@
       },
       "join": {
         "title": "Join a list with a code",
-        "description": "Open the list in the TOphDO app, tap \"Teilen\" (share) and create a code. Each code works only once.",
+        "description": "Already connected: **{lists}**\n\nYou only need a code for another list: open the list in the TOphDO app, tap \"Teilen\" (share) and create a code. Each code works only once.",
         "data": {
           "code": "Invitation code"
         }

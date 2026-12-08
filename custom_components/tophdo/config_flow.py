@@ -168,13 +168,25 @@ class TophDoConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class TophDoOptionsFlow(OptionsFlowWithReload):
-    """Set the Cookidoo sync or join another list."""
+    """Show the connected lists, set the Cookidoo sync or join another list."""
+
+    def _connected(self) -> dict[str, str]:
+        """Return the names of the lists for the texts."""
+        names: list[str] = []
+        if self.config_entry.state is ConfigEntryState.LOADED:
+            lists = self.config_entry.runtime_data.data.lists
+            names = [item["name"] for item in lists.values()]
+        return {"lists": ", ".join(names) or "-"}
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Show the menu."""
-        return self.async_show_menu(step_id="init", menu_options=["join", "cookidoo"])
+        return self.async_show_menu(
+            step_id="init",
+            menu_options=["join", "cookidoo"],
+            description_placeholders=self._connected(),
+        )
 
     async def async_step_cookidoo(
         self, user_input: dict[str, Any] | None = None
@@ -220,4 +232,5 @@ class TophDoOptionsFlow(OptionsFlowWithReload):
             step_id="join",
             data_schema=self.add_suggested_values_to_schema(JOIN_SCHEMA, user_input),
             errors=errors,
+            description_placeholders=self._connected(),
         )
