@@ -1,6 +1,7 @@
 {
   "domain": "tophdo",
   "name": "TOPhDo",
+  "after_dependencies": ["cookidoo"],
   "codeowners": ["@laptoph"],
   "config_flow": true,
   "documentation": "https://github.com/laptoph/tophdo-ha",
@@ -8,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/laptoph/tophdo-ha/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

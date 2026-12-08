@@ -144,3 +144,13 @@ async def test_wrong_password_and_missing_task() -> None:
         await client(Session((400, {"msg": "Invalid login credentials"}))).login()
     with pytest.raises(api.TophDoError, match="not found"):
         await client(Session(token("t"), (200, []))).update_task("x", {"title": "y"})
+
+
+async def test_fetch_by_refs_quotes_and_splits() -> None:
+    """References are quoted and sent in portions."""
+    session = Session(token("t1"), (200, []), (200, []))
+    refs = ['cookidoo:a"b'] + [f"cookidoo:{i}" for i in range(100)]
+    assert await client(session).fetch_by_refs("L1", refs) == []
+    first, second = (k["params"]["external_ref"] for _, _, k in session.sent[1:])
+    assert first.startswith('in.("cookidoo:a\\"b","cookidoo:0",')
+    assert second == 'in.("cookidoo:99")'

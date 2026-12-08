@@ -27,6 +27,8 @@ class TophDoData:
     lists: dict[str, dict[str, Any]]
     # List id -> tasks in display order.
     tasks: dict[str, list[dict[str, Any]]]
+    # List id -> section name -> section id.
+    sections: dict[str, dict[str, str]]
 
 
 def arrange(
@@ -41,7 +43,12 @@ def arrange(
     for task in sorted(tasks, key=lambda t: position.get(t["section_id"], -1)):
         if task["list_id"] in grouped:
             grouped[task["list_id"]].append(task)
-    return TophDoData({item["id"]: item for item in lists}, grouped)
+    names: dict[str, dict[str, str]] = {}
+    for section in sections:
+        names.setdefault(section["list_id"], {}).setdefault(
+            section["name"], section["id"]
+        )
+    return TophDoData({item["id"]: item for item in lists}, grouped, names)
 
 
 class TophDoCoordinator(DataUpdateCoordinator[TophDoData]):

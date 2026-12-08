@@ -44,5 +44,31 @@
     "not_found": {
       "message": "Den Eintrag gibt es nicht mehr."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cookidoo-Abgleich",
+        "description": "Gleicht die Cookidoo-Einkaufsliste mit der TOPhDo-Einkaufsliste ab. Es darf immer nur ein Abgleich laufen: Vor „An“ den Abgleich in dtoph ausschalten.",
+        "data": {
+          "cookidoo": "Abgleich"
+        }
+      }
+    }
+  },
+  "selector": {
+    "cookidoo_mode": {
+      "options": {
+        "off": "Aus",
+        "check": "Nur prüfen (schreibt ins Protokoll, ändert nichts)",
+        "on": "An"
+      }
+    }
+  },
+  "issues": {
+    "cookidoo_recipes": {
+      "title": "Cookidoo-Rezepte nicht lesbar",
+      "description": "Die Cookidoo-Integration hat sich offenbar durch ein Update von Home Assistant geändert. Der Abgleich läuft weiter, neue Zutaten landen aber ohne Rezept-Abschnitt in der Einkaufsliste."
+    }
   }
 }

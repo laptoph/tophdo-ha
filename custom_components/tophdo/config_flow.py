@@ -9,17 +9,26 @@ from typing import Any
 import voluptuous as vol
 from yarl import URL
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, CONF_URL
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
 )
 
 from .api import TophDoAuthError, TophDoClient, TophDoError
-from .const import CONF_KEY, DOMAIN
+from .const import CONF_COOKIDOO, CONF_KEY, DOMAIN, MODE_CHECK, MODE_OFF, MODE_ON
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -38,6 +47,18 @@ USER_SCHEMA = vol.Schema(
 )
 REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_PASSWORD): PASSWORD})
 
+OPTIONS_SCHEMA = vol.Schema(
+    {
+        vol.Required(CONF_COOKIDOO, default=MODE_OFF): SelectSelector(
+            SelectSelectorConfig(
+                options=[MODE_OFF, MODE_CHECK, MODE_ON],
+                mode=SelectSelectorMode.LIST,
+                translation_key="cookidoo_mode",
+            )
+        )
+    }
+)
+
 
 def clean_url(value: str) -> str | None:
     """Return the server address without path, or None if it is not https."""
@@ -52,6 +73,12 @@ class TophDoConfigFlow(ConfigFlow, domain=DOMAIN):
     """Ask for the server and the technical user."""
 
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> TophDoOptionsFlow:
+        """Return the options dialog."""
+        return TophDoOptionsFlow()
 
     async def _check(self, data: Mapping[str, Any]) -> tuple[str, dict[str, str]]:
         """Sign in; return user id and form errors."""
@@ -123,4 +150,21 @@ class TophDoConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm", data_schema=REAUTH_SCHEMA, errors=errors
+        )
+
+
+class TophDoOptionsFlow(OptionsFlowWithReload):
+    """Choose what the Cookidoo sync may do."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show the only page."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                OPTIONS_SCHEMA, self.config_entry.options
+            ),
         )

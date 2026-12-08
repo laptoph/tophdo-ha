@@ -59,6 +59,7 @@ class FakeClient:
             task("c", "Brot", done_at="2026-12-08T08:00:00+00:00", sort=1.0),
             task("d", "Müll", "L2", due_date="2026-12-09", due_time="07:30:00"),
         ]
+        self.deleted: list[dict[str, Any]] = []
         self.calls: list[tuple[Any, ...]] = []
         self.fail: TophDoError | None = None
 
@@ -116,7 +117,39 @@ class FakeClient:
     async def delete_tasks(self, task_ids: list[str]) -> None:
         """Delete."""
         self._call("delete", task_ids)
+        self.deleted += [t for t in self.tasks if t["id"] in task_ids]
         self.tasks = [t for t in self.tasks if t["id"] not in task_ids]
+
+    async def fetch_by_refs(
+        self, list_id: str, refs: list[str]
+    ) -> list[dict[str, Any]]:
+        """Return tasks by reference."""
+        return [
+            t | {"deleted_at": "2026-12-08" if t in self.deleted else None}
+            for t in self.tasks + self.deleted
+            if t["list_id"] == list_id and t["external_ref"] in refs
+        ]
+
+    async def upsert_external_task(
+        self, list_id: str, ref: str, fields: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Create with reference."""
+        self._call("upsert", ref, fields)
+        row = task(f"t-{ref}", list_id=list_id, external_ref=ref, **fields)
+        self.tasks.append(row)
+        return row
+
+    async def create_section(self, list_id: str, name: str) -> dict[str, Any]:
+        """Create a section."""
+        self._call("section", name)
+        row = {"id": f"S-{name}", "list_id": list_id, "name": name, "sort": 0}
+        self.sections.append(row)
+        return row
+
+    async def archive_section(self, section_id: str) -> None:
+        """Hide a section."""
+        self._call("archive", section_id)
+        self.sections = [s for s in self.sections if s["id"] != section_id]
 
 
 @pytest.fixture

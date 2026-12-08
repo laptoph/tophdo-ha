@@ -23,6 +23,28 @@ zu sehen. Erledigtes verschwindet nach 7 Tagen. Umsortieren geht nur in der App.
 Home Assistant speichert die Zugangsdaten unverschlüsselt. Deshalb einen eigenen Nutzer verwenden, der nur in den
 nötigen Listen Mitglied ist. Mindestens Home Assistant 2026.10.
 
+## Cookidoo-Abgleich
+
+Hält die Einkaufsliste aus der Cookidoo-Integration von Home Assistant und die Einkaufsliste in TOPhDo gleich. Einstellen
+unter *TOPhDo → Konfigurieren*:
+
+- **Aus** (Standard)
+- **Nur prüfen:** schreibt ins Protokoll, was geschehen würde, und ändert nichts.
+- **An**
+
+So arbeitet er, einmal pro Minute:
+
+- Neues aus Cookidoo kommt in die Einkaufsliste, mit Menge und dem Rezept als Abschnitt. Steht dort schon ein gleicher
+  Eintrag, wird er nur verknüpft.
+- Abhaken gilt in beide Richtungen. Selbst eingetragene Artikel hakt der Abgleich nie ab.
+- Wieder geöffnete Artikel bleiben offen.
+- Fehlt ein Artikel in Cookidoo ganz, wird er erst nach fünf Minuten ohne Unterbrechung abgehakt. Ist eine Seite nicht
+  erreichbar, geschieht nichts.
+
+Voraussetzung: Der technische Nutzer ist in genau einer Einkaufsliste Mitglied, und beide Cookidoo-Listen sind in Home
+Assistant aktiv. Es darf immer nur ein Abgleich laufen. Die Rezeptnamen stammen aus dem Inneren der Cookidoo-Integration;
+ändert die sich, läuft der Abgleich ohne Abschnitte weiter und Home Assistant zeigt einen Hinweis unter *Reparaturen*.
+
 ## Entwickeln
 
 ```bash
@@ -31,4 +53,4 @@ python3.14 -m venv .venv && .venv/bin/pip install pytest-homeassistant-custom-co
 ```
 
 `scripts/live_check.py` prüft die Integration in einem echten Home Assistant gegen einen echten Server. Es legt dafür
-eine eigene Liste an und löscht sie wieder.
+eine eigene Liste an und löscht sie wieder. Cookidoo ist dabei nachgebaut.

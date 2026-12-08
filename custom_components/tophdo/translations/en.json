@@ -44,5 +44,31 @@
     "not_found": {
       "message": "This item no longer exists."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cookidoo sync",
+        "description": "Keeps the Cookidoo shopping list and the TOPhDo shopping list in step. Only one sync may run at a time: turn off the sync in dtoph before choosing \"On\".",
+        "data": {
+          "cookidoo": "Sync"
+        }
+      }
+    }
+  },
+  "selector": {
+    "cookidoo_mode": {
+      "options": {
+        "off": "Off",
+        "check": "Check only (writes to the log, changes nothing)",
+        "on": "On"
+      }
+    }
+  },
+  "issues": {
+    "cookidoo_recipes": {
+      "title": "Cookidoo recipes cannot be read",
+      "description": "The Cookidoo integration seems to have changed with a Home Assistant update. The sync goes on, but new ingredients are added without a recipe section."
+    }
   }
 }

@@ -11,6 +11,7 @@ from typing import Any
 import aiohttp
 
 PAGE_SIZE = 1000
+REFS_PER_REQUEST = 100
 TIMEOUT = aiohttp.ClientTimeout(total=20)
 # Renew the access token this many seconds before it expires.
 TOKEN_MARGIN = 60
@@ -144,6 +145,61 @@ class TophDoClient:
                 "deleted_at": "is.null",
             },
             json={"deleted_at": timestamp(datetime.now(UTC))},
+        )
+
+    async def fetch_by_refs(
+        self, list_id: str, refs: list[str]
+    ) -> list[dict[str, Any]]:
+        """Return tasks by external reference, also completed and deleted ones."""
+        rows: list[dict[str, Any]] = []
+        for start in range(0, len(refs), REFS_PER_REQUEST):
+            quoted = ",".join(
+                '"' + ref.replace("\\", "\\\\").replace('"', '\\"') + '"'
+                for ref in refs[start : start + REFS_PER_REQUEST]
+            )
+            rows += await self._all(
+                "tasks",
+                {
+                    "select": "id,external_ref,done_at,deleted_at",
+                    "list_id": f"eq.{list_id}",
+                    "external_ref": f"in.({quoted})",
+                    "order": "id",
+                },
+            )
+        return rows
+
+    async def upsert_external_task(
+        self, list_id: str, ref: str, fields: Mapping[str, Any]
+    ) -> dict[str, Any]:
+        """Create a task with an external reference, or update it if it exists."""
+        result = await self._request(
+            "POST",
+            "rpc/upsert_external_task",
+            json={
+                "p_list_id": list_id,
+                "p_external_ref": ref,
+                "p_fields": dict(fields),
+            },
+        )
+        return result["task"]
+
+    async def create_section(self, list_id: str, name: str) -> dict[str, Any]:
+        """Create a section."""
+        rows = await self._request(
+            "POST",
+            "sections",
+            json={"list_id": list_id, "name": name},
+            prefer="return=representation",
+        )
+        return rows[0]
+
+    async def archive_section(self, section_id: str) -> None:
+        """Hide a section; its completed tasks stay."""
+        await self._request(
+            "PATCH",
+            "sections",
+            params={"id": f"eq.{section_id}"},
+            json={"archived_at": timestamp(datetime.now(UTC))},
         )
 
     async def _all(self, table: str, params: dict[str, str]) -> list[dict[str, Any]]:
